@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimia Organike — Broshurë Dixhitale</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-bright: #52b788;
+    --green-light: #95d5b2;
+    --cream: #f4f0e8;
+    --amber: #e9c46a;
+    --rust: #c75c1a;
+    --dark: #0d1f17;
+    --text: #1c2e24;
+    --muted: #5a7a66;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--cream); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,31,23,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(82,183,136,0.15);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--green-bright); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; opacity: 0.7; transition: all 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--green-bright); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 20% 50%, #1a4a2e 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #0f3320 0%, transparent 50%), var(--dark);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 2rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(82,183,136,0.08) 1px, transparent 1px);
+    background-size: 48px 48px; animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse { 0%,100%{opacity:0.4}50%{opacity:0.9} }
+  .molecule-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .atom { position: absolute; border-radius: 50%; border: 1.5px solid rgba(82,183,136,0.2); animation: floatAtom linear infinite; }
+  @keyframes floatAtom { 0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20vh) rotate(720deg);opacity:0} }
+  .hero-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.4em; color: var(--green-bright); text-transform: uppercase; margin-bottom: 1.5rem; position: relative; animation: fadeUp 0.8s ease both; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem,10vw,7.5rem); font-weight: 900; line-height: 0.95; margin-bottom: 1.5rem; position: relative; animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-title em { font-style: italic; color: var(--green-bright); display: block; }
+  .hero-sub { max-width: 520px; font-size: 1.05rem; line-height: 1.7; color: var(--green-light); opacity: 0.85; margin-bottom: 3rem; position: relative; animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; animation: fadeUp 0.8s 0.45s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+
+  .btn { padding: 0.85rem 2.2rem; border-radius: 4px; font-family: 'Space Mono', monospace; font-size: 0.8rem; letter-spacing: 0.1em; text-decoration: none; cursor: pointer; border: none; transition: all 0.25s ease; text-transform: uppercase; }
+  .btn-primary { background: var(--green-bright); color: var(--dark); font-weight: 700; }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(82,183,136,0.35); }
+  .btn-outline { background: transparent; color: var(--green-bright); border: 1.5px solid var(--green-bright); }
+  .btn-outline:hover { background: rgba(82,183,136,0.1); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.4em; color: var(--green-bright); text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-tag::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--green-bright); opacity: 0.5; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+  .section-title span { color: var(--green-bright); }
+
+  /* ELEMENTS */
+  #elements { background: linear-gradient(180deg, var(--dark) 0%, #0b1e14 100%); padding-top: 8rem; }
+  .elements-intro { max-width: 600px; margin-bottom: 3rem; font-size: 1rem; line-height: 1.7; color: rgba(244,240,232,0.75); }
+  .element-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+  .element-card { background: rgba(26,61,43,0.4); border: 1px solid rgba(82,183,136,0.2); border-radius: 10px; padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .element-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(82,183,136,0.1) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; }
+  .element-card:hover { border-color: var(--green-bright); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(82,183,136,0.2); }
+  .element-card:hover::before { opacity: 1; }
+  .el-symbol { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--green-bright); line-height: 1; margin-bottom: 0.3rem; }
+  .el-num { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .el-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .el-desc { font-size: 0.78rem; color: rgba(244,240,232,0.6); line-height: 1.5; }
+  .el-role { display: inline-block; margin-top: 0.8rem; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.65rem; font-family: 'Space Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* 3D MOLECULES */
+  #molecules3d { background: #0a1f14; }
+  .mol3d-intro { font-size: 1rem; line-height: 1.7; color: rgba(244,240,232,0.7); max-width: 600px; margin-bottom: 3rem; }
+  .mol3d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+  .mol3d-card {
+    background: rgba(10,25,17,0.8); border: 1px solid rgba(82,183,136,0.2);
+    border-radius: 14px; padding: 1.5rem; text-align: center;
+    transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .mol3d-card:hover { border-color: var(--green-bright); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(82,183,136,0.15); }
+  .mol3d-canvas-wrap { width: 120px; height: 120px; margin: 0 auto 1rem; position: relative; }
+  .mol3d-canvas { width: 120px; height: 120px; }
+  .mol3d-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .mol3d-symbol { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--green-bright); margin-bottom: 0.3rem; }
+  .mol3d-desc { font-size: 0.72rem; color: rgba(244,240,232,0.55); line-height: 1.5; }
+  .mol3d-spin-btn { margin-top: 0.8rem; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--green-bright); background: rgba(82,183,136,0.1); border: 1px solid rgba(82,183,136,0.25); border-radius: 4px; padding: 0.3rem 0.8rem; cursor: pointer; transition: all 0.2s; }
+  .mol3d-spin-btn:hover { background: rgba(82,183,136,0.2); }
+
+  /* HYDROCARBONS */
+  #hidrokarbure { background: #070f0b; }
+  .hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .hc-card {
+    background: rgba(26,61,43,0.3); border: 1px solid rgba(82,183,136,0.18);
+    border-radius: 12px; padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .hc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--green-bright), transparent); opacity: 0; transition: opacity 0.3s; }
+  .hc-card:hover { border-color: rgba(82,183,136,0.45); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+  .hc-card:hover::before { opacity: 1; }
+  .hc-formula { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--amber); margin-bottom: 0.5rem; }
+  .hc-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .hc-desc { font-size: 0.85rem; line-height: 1.65; color: rgba(244,240,232,0.7); margin-bottom: 1rem; }
+  .hc-mol-wrap { display: flex; justify-content: center; margin-top: 0.8rem; }
+
+  /* OXYGEN COMPOUNDS */
+  #perberjet-oksigjen { background: linear-gradient(180deg, #0a1f14 0%, #0d2018 100%); }
+  .oxy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .oxy-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(82,183,136,0.15); border-radius: 12px; padding: 2rem; transition: all 0.3s; }
+  .oxy-block:hover { background: rgba(82,183,136,0.08); border-color: rgba(82,183,136,0.4); }
+  .oxy-formula { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--amber); margin-bottom: 0.6rem; }
+  .oxy-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .oxy-desc { font-size: 0.82rem; line-height: 1.65; color: rgba(244,240,232,0.65); }
+
+  /* MACROMOLECULES */
+  #makromolekulat { background: #08180f; }
+  .macro-tabs { display: flex; gap: 0.8rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .macro-tab { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer; border: 1.5px solid rgba(82,183,136,0.35); background: transparent; color: var(--cream); transition: all 0.2s; }
+  .macro-tab.active, .macro-tab:hover { background: var(--green-bright); color: var(--dark); border-color: var(--green-bright); }
+  .macro-tab.sintetike-tab.active { background: var(--amber); color: var(--dark); border-color: var(--amber); }
+  .macro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .macro-card { background: rgba(26,61,43,0.25); border: 1px solid rgba(82,183,136,0.18); border-radius: 12px; padding: 1.8rem; transition: all 0.3s; display: none; }
+  .macro-card.show { display: block; }
+  .macro-card:hover { border-color: rgba(82,183,136,0.4); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+  .macro-type-badge { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; padding: 0.2rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem; text-transform: uppercase; }
+  .badge-biologjike { background: rgba(82,183,136,0.15); color: var(--green-bright); border: 1px solid rgba(82,183,136,0.3); }
+  .badge-sintetike { background: rgba(233,196,106,0.15); color: var(--amber); border: 1px solid rgba(233,196,106,0.3); }
+  .macro-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .macro-desc { font-size: 0.83rem; line-height: 1.65; color: rgba(244,240,232,0.7); }
+
+  /* FAKTE INTERESANTE */
+  #fakte { background: #060f09; }
+  .fakte-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .fakt-card {
+    background: rgba(26,61,43,0.3); border: 1px solid rgba(82,183,136,0.18);
+    border-radius: 12px; padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .fakt-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--green-bright), transparent); opacity: 0; transition: opacity 0.3s; }
+  .fakt-card:hover { border-color: rgba(82,183,136,0.45); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+  .fakt-card:hover::before { opacity: 1; }
+  .fakt-num { font-family: 'Space Mono', monospace; font-size: 2.5rem; font-weight: 700; color: rgba(82,183,136,0.15); line-height: 1; margin-bottom: 0.5rem; }
+  .fakt-text { font-size: 0.9rem; line-height: 1.7; color: rgba(244,240,232,0.75); }
+
+  /* DETECTIVE GAME */
+  #game { background: #060f09; border-top: 1px solid rgba(82,183,136,0.12); }
+  .game-container { max-width: 780px; margin: 0 auto; }
+  .game-header { text-align: center; margin-bottom: 2.5rem; }
+  .game-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+  .game-stat { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  .game-stat span { color: var(--green-bright); font-size: 1rem; font-weight: 700; }
+  .mode-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+  .mode-btn { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer; border: 1.5px solid rgba(82,183,136,0.35); background: transparent; color: var(--cream); transition: all 0.2s; }
+  .mode-btn:hover, .mode-btn.active { background: var(--green-bright); color: var(--dark); border-color: var(--green-bright); }
+
+  .game-card { background: rgba(26,61,43,0.25); border: 1px solid rgba(82,183,136,0.2); border-radius: 14px; padding: 2.5rem; }
+  .game-level-badge { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--amber); background: rgba(233,196,106,0.12); border: 1px solid rgba(233,196,106,0.3); border-radius: 20px; padding: 0.25rem 0.8rem; margin-bottom: 1rem; text-transform: uppercase; }
+  .game-compound-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; text-align: center; margin-bottom: 0.4rem; }
+  .game-compound-hint { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 2rem; }
+  .game-timer { text-align: center; font-family: 'Space Mono', monospace; font-size: 1.4rem; color: var(--amber); margin-bottom: 1rem; display: none; }
+  .game-timer.active { display: block; }
+  .game-timer.urgent { color: var(--rust); animation: timerPulse 0.5s ease infinite alternate; }
+  @keyframes timerPulse { from{opacity:1}to{opacity:0.5} }
+  .game-streak { text-align: center; font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--green-bright); margin-bottom: 1rem; }
+
+  .structure-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .struct-btn {
+    background: rgba(10,25,17,0.8); border: 2px solid rgba(82,183,136,0.2);
+    border-radius: 10px; padding: 1.2rem 0.8rem; cursor: pointer;
+    transition: all 0.25s; text-align: center; color: var(--cream); position: relative; overflow: hidden;
+  }
+  .struct-btn:hover:not(:disabled) { border-color: var(--green-bright); background: rgba(82,183,136,0.1); transform: translateY(-2px); }
+  .struct-btn.correct-anim { border-color: #52b788; background: rgba(82,183,136,0.25); animation: correctFlash 0.5s ease; }
+  .struct-btn.wrong-anim { border-color: var(--rust); background: rgba(199,92,26,0.2); animation: wrongFlash 0.5s ease; }
+  @keyframes correctFlash { 0%{box-shadow:0 0 0 0 rgba(82,183,136,0.8)}100%{box-shadow:0 0 0 20px transparent} }
+  @keyframes wrongFlash { 0%{box-shadow:0 0 0 0 rgba(199,92,26,0.8)}100%{box-shadow:0 0 0 20px transparent} }
+  .struct-formula { font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--amber); margin-bottom: 0.4rem; }
+  .struct-svg { margin: 0.5rem auto; display: block; }
+  .struct-btn:disabled { cursor: default; opacity: 0.7; }
+
+  .game-feedback { padding: 1rem 1.4rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; display: none; }
+  .game-feedback.show { display: block; }
+  .game-feedback.ok { background: rgba(82,183,136,0.15); border-left: 3px solid var(--green-bright); }
+  .game-feedback.fail { background: rgba(199,92,26,0.12); border-left: 3px solid var(--rust); }
+
+  .game-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+  .game-utility-btns { display: flex; gap: 0.6rem; }
+  .util-btn { font-family: 'Space Mono', monospace; font-size: 0.65rem; padding: 0.4rem 0.9rem; border-radius: 4px; cursor: pointer; border: 1px solid rgba(82,183,136,0.3); background: transparent; color: var(--muted); transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.08em; }
+  .util-btn:hover { color: var(--cream); border-color: var(--green-bright); }
+  .util-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .game-rank-display { text-align: center; padding: 2.5rem; background: rgba(26,61,43,0.25); border: 1px solid rgba(82,183,136,0.2); border-radius: 14px; display: none; }
+  .rank-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--green-bright); margin-bottom: 0.3rem; }
+  .rank-sub { font-size: 0.9rem; color: var(--muted); font-family: 'Space Mono', monospace; margin-bottom: 1rem; }
+  .rank-score { font-family: 'Space Mono', monospace; font-size: 3rem; font-weight: 700; color: var(--amber); margin-bottom: 0.5rem; }
+
+  /* QUIZ */
+  #quiz { background: var(--dark); border-top: 1px solid rgba(82,183,136,0.15); }
+  .quiz-container { max-width: 720px; margin: 0 auto; }
+  .quiz-header { text-align: center; margin-bottom: 3rem; }
+  .quiz-progress-bar { background: rgba(82,183,136,0.15); border-radius: 4px; height: 4px; margin-bottom: 2.5rem; overflow: hidden; }
+  .quiz-progress-fill { height: 100%; background: var(--green-bright); border-radius: 4px; transition: width 0.5s ease; }
+  .quiz-card { background: rgba(26,61,43,0.25); border: 1px solid rgba(82,183,136,0.2); border-radius: 14px; padding: 2.5rem; position: relative; overflow: hidden; }
+  .quiz-q-num { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--green-bright); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1rem; }
+  .quiz-question { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.4; margin-bottom: 2rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .quiz-option { background: rgba(255,255,255,0.04); border: 1.5px solid rgba(82,183,136,0.2); border-radius: 8px; padding: 1rem 1.4rem; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; text-align: left; color: var(--cream); display: flex; align-items: center; gap: 1rem; }
+  .quiz-option .opt-letter { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--green-bright); background: rgba(82,183,136,0.1); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .quiz-option:hover:not(:disabled) { border-color: var(--green-bright); background: rgba(82,183,136,0.1); transform: translateX(4px); }
+  .quiz-option.correct { border-color: var(--green-bright); background: rgba(82,183,136,0.2); }
+  .quiz-option.wrong { border-color: var(--rust); background: rgba(199,92,26,0.15); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback { padding: 1rem 1.4rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(82,183,136,0.15); border-left: 3px solid var(--green-bright); }
+  .quiz-feedback.wrong-fb { background: rgba(199,92,26,0.12); border-left: 3px solid var(--rust); }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+  .quiz-score { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  .quiz-result { text-align: center; padding: 3rem; display: none; }
+  .result-score { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--green-bright); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 1rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .result-nota { font-family: 'Space Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--amber); margin-bottom: 1rem; }
+  .result-message { font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem; color: rgba(244,240,232,0.8); }
+  .quiz-set-badge { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); text-align: center; margin-bottom: 1rem; }
+
+  /* FOOTER */
+  footer { background: #060f09; padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(82,183,136,0.12); }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--green-bright); margin-bottom: 0.8rem; }
+  .footer-text { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
+    .oxy-grid { grid-template-columns: 1fr; }
+    .structure-options { grid-template-columns: 1fr; }
+    .mol3d-grid { grid-template-columns: repeat(2, 1fr); }
+    .fakte-grid { grid-template-columns: 1fr; }
+    .hc-grid { grid-template-columns: 1fr; }
+    .macro-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">C — Kimia Organike</div>
+  <ul class="nav-links">
+    <li><a href="#elements">Elementet</a></li>
+    <li><a href="#hidrokarbure">Hidrokarbure</a></li>
+    <li><a href="#perberjet-oksigjen">Oksigjen</a></li>
+    <li><a href="#makromolekulat">Makromolekulat</a></li>
+    <li><a href="#fakte">Fakte</a></li>
+    <li><a href="#game">Loja</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="molecule-bg" id="moleculeBg"></div>
+  <div class="hero-label">Broshurë Dixhitale · Shkenca Natyrore</div>
+  <h1 class="hero-title">Kimia<br><em>Organike</em></h1>
+  <p class="hero-sub">Zbulo botën e karbonit, hidrogjenit dhe jetës — nga molekulat e thjeshta te kompleksiteti i gjallesave.</p>
+  <div class="hero-cta">
+    <a href="#elements" class="btn btn-primary">Fillo Eksplorimin</a>
+    <a href="#game" class="btn btn-outline">Loja: Detektiv Kimie</a>
+  </div>
+</div>
+
+<!-- ELEMENTET KRYESORE -->
+<section id="elements">
+  <div class="section-inner">
+    <div class="section-tag reveal">Elementet Kryesore</div>
+    <h2 class="section-title reveal">Elementet Kryesore të <span>Kimisë Organike</span></h2>
+    <p class="elements-intro reveal">Elementet kryesore që ndërtojnë botën organike — nga fosfori energjetik te oksigjeni jetësor.</p>
+    <div class="element-cards" id="elementCards"></div>
+  </div>
+</section>
+
+<!-- 3D MOLECULES -->
+<section id="molecules3d">
+  <div class="section-inner">
+    <div class="section-tag reveal">Vizualizim 3D</div>
+    <h2 class="section-title reveal">Modele <span>Molekulare</span></h2>
+    <p class="mol3d-intro reveal">Shiko dhe rrotullo molekulat interaktive — kliko butonin për të nisur animacionin e rrotullimit 3D.</p>
+    <div class="mol3d-grid" id="mol3dGrid"></div>
+  </div>
+</section>
+
+<!-- GRUPET E HIDROKARBUREVE -->
+<section id="hidrokarbure">
+  <div class="section-inner">
+    <div class="section-tag reveal">Klasifikimi</div>
+    <h2 class="section-title reveal">Grupet e <span>Hidrokarbureve</span></h2>
+    <p style="font-size:1rem;line-height:1.7;color:rgba(244,240,232,0.7);max-width:600px;margin-bottom:1.5rem;" class="reveal">Hidrokarburet janë përbërje organike me karbon dhe hidrogjen. Ndahen sipas llojit të lidhjeve kimike midis atomeve të karbonit.</p>
+    <div class="hc-grid" id="hcGrid"></div>
+  </div>
+</section>
+
+<!-- PERBERJET ORGANIKE ME OKSIGJEN -->
+<section id="perberjet-oksigjen">
+  <div class="section-inner">
+    <div class="section-tag reveal">Kimia Funksionale</div>
+    <h2 class="section-title reveal">Përbërjet Organike që <span>Përmbajnë Oksigjen</span></h2>
+    <p style="font-size:1rem;line-height:1.7;color:rgba(244,240,232,0.7);max-width:600px;margin-bottom:1.5rem;" class="reveal">Oksigjeni si element funksional ndryshon rrënjësisht vetitë kimike të molekulave organike.</p>
+    <div class="oxy-grid" id="oxyGrid"></div>
+  </div>
+</section>
+
+<!-- MAKROMOLEKULAT -->
+<section id="makromolekulat">
+  <div class="section-inner">
+    <div class="section-tag reveal">Polimeret & Biologjia</div>
+    <h2 class="section-title reveal">Makromolekulat <span>Biologjike & Sintetike</span></h2>
+    <p style="font-size:1rem;line-height:1.7;color:rgba(244,240,232,0.7);max-width:600px;margin-bottom:2rem;" class="reveal">Makromolekulat janë molekula gjigante me role themelore — nga ADN-ja që ruan informacionin gjenetik, te plastika që revolucionarizoi industrinë.</p>
+    <div class="macro-tabs">
+      <button class="macro-tab active" onclick="filterMacro('all')">Të gjitha</button>
+      <button class="macro-tab" onclick="filterMacro('biologjike')">Biologjike</button>
+      <button class="macro-tab sintetike-tab" onclick="filterMacro('sintetike')">Sintetike</button>
+    </div>
+    <div class="macro-grid" id="macroGrid"></div>
+  </div>
+</section>
+
+<!-- FAKTE INTERESANTE -->
+<section id="fakte">
+  <div class="section-inner">
+    <div class="section-tag reveal">Dije më shumë</div>
+    <h2 class="section-title reveal">Fakte <span>Interesante</span></h2>
+    <div class="fakte-grid" id="fakteGrid"></div>
+  </div>
+</section>
+
+<!-- DETECTIVE GAME -->
+<section id="game">
+  <div class="section-inner">
+    <div class="game-container">
+      <div class="game-header">
+        <div class="section-tag" style="justify-content:center">Loja Interaktive</div>
+        <h2 class="section-title">Detektiv <span>Kimie</span></h2>
+        <p style="color:rgba(244,240,232,0.65);font-size:0.9rem;max-width:500px;margin:0 auto 1.5rem;">Gjej strukturën e saktë të përbërjes organike! Saktë = +10, Gabim = -5, Streak = bonus pikë.</p>
+        <div class="mode-btns">
+          <button class="mode-btn active" onclick="setMode('normal')" id="modeNormal">⏱ Normal</button>
+          <button class="mode-btn" onclick="setMode('timeattack')" id="modeTimeattack">🔥 Me Kohë</button>
+          <button class="mode-btn" onclick="setMode('hard')" id="modeHard">💀 E Vështirë</button>
+        </div>
+      </div>
+
+      <div class="game-meta">
+        <div class="game-stat">Pikë: <span id="gScore">0</span></div>
+        <div class="game-stat">Streak: <span id="gStreak">0</span>🔥</div>
+        <div class="game-stat">Niveli: <span id="gLevel">1</span></div>
+        <div class="game-stat">Rekordi: <span id="gBest">0</span></div>
+      </div>
+
+      <div class="game-timer" id="gameTimer">⏱ <span id="timerNum">10</span>s</div>
+      <div class="game-streak" id="streakMsg"></div>
+
+      <div class="game-card" id="gameCard">
+        <div class="game-level-badge" id="gameLevelBadge">Level 1 — Alkanet</div>
+        <div class="game-compound-name" id="gCompound">—</div>
+        <div class="game-compound-hint" id="gHint"></div>
+        <div class="structure-options" id="structOptions"></div>
+        <div class="game-feedback" id="gameFeedback"></div>
+        <div class="game-nav">
+          <div class="game-utility-btns">
+            <button class="util-btn" id="hintBtn" onclick="useHint()">💡 Hint</button>
+            <button class="util-btn" id="skipBtn" onclick="skipQuestion()">⏭ Skip (-5)</button>
+          </div>
+          <button class="btn btn-primary" id="gameNextBtn" onclick="nextGameQuestion()" style="display:none">Tjetra →</button>
+        </div>
+      </div>
+
+      <div class="game-rank-display" id="gameRankDisplay">
+        <div class="rank-score" id="rankScore">0</div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:1rem;">pikë totale</div>
+        <div class="rank-title" id="rankTitle">Junior Chemist</div>
+        <div class="rank-sub" id="rankSub">Vazhdo të praktikohesh!</div>
+        <div style="margin-top:1.5rem;display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartGame()">Rinis Lojën</button>
+          <button class="btn btn-outline" onclick="showRanks()">Shiko Titujt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-inner">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="section-tag" style="justify-content:center">Testo veten</div>
+        <h2 class="section-title">Quiz — <span>Kimia</span><br>Organike</h2>
+      </div>
+      <div class="quiz-set-badge" id="quizSetBadge">Grup 1 / 10</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill"></div></div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-q-num" id="qNum">Pyetja 1 / 10</div>
+        <div class="quiz-question" id="qText"></div>
+        <div class="quiz-options" id="qOptions"></div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <div class="quiz-nav">
+          <span class="quiz-score" id="qScore">Pikë: 0</span>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Pyetja Tjetër →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="result-score" id="finalScore">0/10</div>
+        <div class="result-label">Rezultati juaj</div>
+        <div class="result-nota" id="finalNota">Nota: —</div>
+        <div class="result-message" id="resultMsg"></div>
+        <button class="btn btn-primary" onclick="restartQuiz()">Rifillo Quizin</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Kimia Organike</div>
+  <p class="footer-text">Broshurë Dixhitale Edukative · Ndërtuar me pasion për shkencën</p>
+</footer>
+
+<script>
+// ── FLOATING ATOMS ──
+const bg = document.getElementById('moleculeBg');
+for (let i = 0; i < 18; i++) {
+  const a = document.createElement('div');
+  a.className = 'atom';
+  const size = 20 + Math.random() * 60;
+  a.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${12+Math.random()*20}s;animation-delay:${-Math.random()*20}s;opacity:${0.1+Math.random()*0.3};`;
+  bg.appendChild(a);
+}
+
+// ── ELEMENTS ──
+const elements = [
+  {symbol:'P',num:'15',name:'Fosfor',desc:'Fosfori (P) është element kimik jometalik me numër atomik 15, në grupin e azotit. Gjendet si fosfor i bardhë dhe i kuq. Është shumë i rëndësishëm për jetën — pjesë e ADN-së dhe ATP-së, ruan dhe transferon energji në qeliza. Përdoret në prodhimin e plehrave kimike dhe shkrepëse.',role:'Energjetik',color:'#ef8354'},
+  {symbol:'S',num:'16',name:'Squfur',desc:'Squfuri (S) është element kimik jometalik me numër atomik 16, në grupin e kalkogjenëve. I ngurtë, me ngjyrë të verdhë, gjendet në zona vullkanike. I rëndësishëm për jetën — pjesë e proteinave. Përdoret kryesisht për prodhimin e acidit sulfurik dhe plehrave. Disa përbërje të tij janë toksike.',role:'Strukturor',color:'#ffd166'},
+  {symbol:'C',num:'6',name:'Karbon',desc:'Karboni (C) është element kimik jometalik me numër atomik 6. Ka forma alotropike si diamanti, grafiti dhe fullerenet. Element bazë i të gjitha përbërjeve organike — pjesë e proteinave, karbohidrateve, lipideve dhe acideve nukleike. Formon 4 lidhje kovalente dhe zinxhirë të gjatë molekularë.',role:'Kryesor',color:'#52b788'},
+  {symbol:'H',num:'1',name:'Hidrogjen',desc:'Hidrogjeni (H) është elementi kimik më i lehtë. Ka numër atomik 1 — një proton dhe një elektron. Shumë i përhapur në natyrë: gjendet në ujë, acide dhe pothuajse në të gjitha përbërjet organike. Lidhet me karbonin dhe ndikon në strukturën e molekulave. Shumë reaktiv.',role:'Shumësi',color:'#95d5b2'},
+  {symbol:'N',num:'7',name:'Azot',desc:'Azoti (N) ka numër atomik 7 dhe bën pjesë në grupin 15 të tabelës periodike. Gjendet si gaz diatomik (N₂) — pa ngjyrë dhe pa erë — dhe përbën rreth 78% të ajrit. Pjesë e proteinave, aminoacideve, ADN-së dhe ARN-së. Gjendet edhe në amoniakun (NH₃), nitratet dhe nitritet.',role:'Biologjik',color:'#74b3ce'},
+  {symbol:'O',num:'8',name:'Oksigjen',desc:'Oksigjeni (O) ka simbolin kimik O dhe numrin atomik 8. Jometal, gjendet kryesisht si O₂ dhe ozon (O₃). Shumë i rëndësishëm për jetën — merr pjesë në frymëmarrje dhe shumë reaksione kimike e biologjike. Luan rol vital në alkoolet, acidet dhe funksionimin e gjallesave.',role:'Funksional',color:'#e9c46a'},
+];
+const roleColors={'Kryesor':'rgba(82,183,136,0.25)','Shumësi':'rgba(149,213,178,0.2)','Funksional':'rgba(233,196,106,0.2)','Biologjik':'rgba(116,179,206,0.2)','Strukturor':'rgba(255,209,102,0.2)','Energjetik':'rgba(239,131,84,0.2)'};
+const elContainer = document.getElementById('elementCards');
+elements.forEach((el) => {
+  const card = document.createElement('div');
+  card.className = 'element-card reveal';
+  card.innerHTML = `<div class="el-symbol" style="color:${el.color}">${el.symbol}</div><div class="el-num">Z = ${el.num}</div><div class="el-name">${el.name}</div><div class="el-desc">${el.desc}</div><span class="el-role" style="background:${roleColors[el.role]};color:${el.color};border:1px solid ${el.color}40">${el.role}</span>`;
+  elContainer.appendChild(card);
+});
+
+// ── 3D MOLECULES ──
+const mol3dData = [
+  {name:'Fosfor',symbol:'P',color:'#ef8354',radius:28,electrons:3,desc:'Fosfori gjendet në ADN, ARN dhe ATP. Numri atomik: 15.'},
+  {name:'Squfur',symbol:'S',color:'#ffd166',radius:26,electrons:6,desc:'Squfuri formon lidhje S–S në proteinat e flokut dhe thonjve.'},
+  {name:'Karbon',symbol:'C',color:'#52b788',radius:22,electrons:4,desc:'Baza e gjithë kimisë organike. Formon 4 lidhje kovalente.'},
+  {name:'Hidrogjen',symbol:'H',color:'#95d5b2',radius:14,electrons:1,desc:'Elementi më i lehtë dhe më i bollshëm në univers.'},
+  {name:'Azot',symbol:'N',color:'#74b3ce',radius:20,electrons:5,desc:'Gjendet në 78% të atmosferës dhe në të gjitha aminoacidet.'},
+  {name:'Oksigjen',symbol:'O',color:'#e9c46a',radius:21,electrons:6,desc:'Jetësor për frymëmarrjen dhe reaksionet e djegies.'},
+];
+const mol3dGrid = document.getElementById('mol3dGrid');
+const spinStates = {};
+mol3dData.forEach((mol, idx) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'mol3d-card reveal';
+  wrap.innerHTML = `<div class="mol3d-canvas-wrap"><canvas class="mol3d-canvas" id="mol3d-${idx}" width="120" height="120"></canvas></div><div class="mol3d-symbol">${mol.symbol}</div><div class="mol3d-name">${mol.name}</div><div class="mol3d-desc">${mol.desc}</div><button class="mol3d-spin-btn" onclick="toggleSpin(${idx})">▶ Rrotullohu</button>`;
+  mol3dGrid.appendChild(wrap);
+  spinStates[idx] = {spinning: false, angle: 0, animId: null};
+  setTimeout(() => drawMol3d(idx, mol, 0), 100);
+});
+function drawMol3d(idx, mol, angle) {
+  const canvas = document.getElementById(`mol3d-${idx}`);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = 60, cy = 60;
+  ctx.clearRect(0, 0, 120, 120);
+  const numOrbits = Math.min(mol.electrons, 3);
+  for (let o = 0; o < numOrbits; o++) {
+    const orbitR = mol.radius + 16 + o * 12;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle * (1 + o * 0.3) + o * Math.PI / 3);
+    ctx.scale(1, 0.35 + o * 0.1);
+    ctx.beginPath();
+    ctx.arc(0, 0, orbitR, 0, Math.PI * 2);
+    ctx.strokeStyle = `${mol.color}40`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    const ex = Math.cos(angle * 2 + o) * orbitR;
+    const ey = Math.sin(angle * 2 + o) * orbitR;
+    ctx.beginPath();
+    ctx.arc(ex, ey, 3, 0, Math.PI * 2);
+    ctx.fillStyle = mol.color;
+    ctx.fill();
+    ctx.restore();
+  }
+  const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, mol.radius + 6);
+  grd.addColorStop(0, mol.color + 'cc');
+  grd.addColorStop(0.6, mol.color + '66');
+  grd.addColorStop(1, mol.color + '00');
+  ctx.beginPath();
+  ctx.arc(cx, cy, mol.radius + 6, 0, Math.PI * 2);
+  ctx.fillStyle = grd;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, mol.radius, 0, Math.PI * 2);
+  ctx.fillStyle = mol.color + 'dd';
+  ctx.fill();
+  ctx.fillStyle = '#0d1f17';
+  ctx.font = `bold ${mol.radius > 20 ? 16 : 13}px 'Playfair Display', serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(mol.symbol, cx, cy);
+}
+function toggleSpin(idx) {
+  const mol = mol3dData[idx];
+  const state = spinStates[idx];
+  const btn = document.querySelector(`#mol3d-${idx}`).parentElement.parentElement.querySelector('.mol3d-spin-btn');
+  if (state.spinning) {
+    state.spinning = false;
+    cancelAnimationFrame(state.animId);
+    btn.textContent = '▶ Rrotullohu';
+  } else {
+    state.spinning = true;
+    btn.textContent = '⏸ Ndalo';
+    function animate() {
+      state.angle += 0.025;
+      drawMol3d(idx, mol, state.angle);
+      if (state.spinning) state.animId = requestAnimationFrame(animate);
+    }
+    animate();
+  }
+}
+
+// ── SVG MOLECULE DRAWINGS ──
+function getMolSVG(type) {
+  const svgs = {
+    alkane: `<svg width="100" height="60" viewBox="0 0 100 60"><line x1="10" y1="30" x2="30" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="30" y1="30" x2="50" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="50" y1="30" x2="70" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="70" y1="30" x2="90" y2="30" stroke="#52b788" stroke-width="1.5"/><circle cx="30" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="50" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="70" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="30" y="33" text-anchor="middle" fill="#52b788" font-size="8" font-family="monospace">C</text><text x="50" y="33" text-anchor="middle" fill="#52b788" font-size="8" font-family="monospace">C</text><text x="70" y="33" text-anchor="middle" fill="#52b788" font-size="8" font-family="monospace">C</text><text x="6" y="33" fill="#95d5b2" font-size="7">H</text><text x="92" y="33" fill="#95d5b2" font-size="7">H</text></svg>`,
+    alkine: `<svg width="100" height="60" viewBox="0 0 100 60"><line x1="10" y1="28" x2="35" y2="28" stroke="#52b788" stroke-width="1.5"/><line x1="10" y1="32" x2="35" y2="32" stroke="#52b788" stroke-width="1.5"/><line x1="10" y1="30" x2="35" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="35" y1="30" x2="65" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="28" x2="90" y2="28" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="32" x2="90" y2="32" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="30" x2="90" y2="30" stroke="#52b788" stroke-width="1.5"/><circle cx="35" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="65" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="35" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="65" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="50" y="20" text-anchor="middle" fill="#e9c46a" font-size="8">≡</text><text x="4" y="33" fill="#95d5b2" font-size="7">H</text><text x="92" y="33" fill="#95d5b2" font-size="7">H</text></svg>`,
+    alkene: `<svg width="100" height="60" viewBox="0 0 100 60"><line x1="10" y1="28" x2="35" y2="28" stroke="#52b788" stroke-width="1.5"/><line x1="10" y1="32" x2="35" y2="32" stroke="#52b788" stroke-width="1.5"/><line x1="35" y1="30" x2="65" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="28" x2="90" y2="28" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="32" x2="90" y2="32" stroke="#52b788" stroke-width="1.5"/><circle cx="35" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="65" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="35" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="65" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="50" y="20" text-anchor="middle" fill="#e9c46a" font-size="8">=</text><text x="4" y="33" fill="#95d5b2" font-size="7">H</text><text x="92" y="33" fill="#95d5b2" font-size="7">H</text></svg>`,
+    cikloalkene: `<svg width="100" height="70" viewBox="0 0 100 70"><polygon points="50,10 75,28 65,55 35,55 25,28" fill="none" stroke="#52b788" stroke-width="1.5"/><line x1="50" y1="10" x2="75" y2="28" stroke="#e9c46a" stroke-width="2"/><text x="50" y="40" text-anchor="middle" fill="#52b788" font-size="7">C₅H₈</text><text x="50" y="52" text-anchor="middle" fill="#e9c46a" font-size="6">C=C</text></svg>`,
+    cikloalkane: `<svg width="100" height="70" viewBox="0 0 100 70"><polygon points="50,8 78,26 78,50 50,62 22,50 22,26" fill="none" stroke="#52b788" stroke-width="1.5"/><text x="50" y="40" text-anchor="middle" fill="#52b788" font-size="7">C₆H₁₂</text></svg>`,
+  };
+  return svgs[type] || '';
+}
+
+// ── HYDROCARBONS ──
+const hcData = [
+  {formula:'CₙH₂ₙ₊₂', name:'Alkanet', molType:'alkane', desc:'Hidrokarbure të ngopura me vetëm lidhje teke C–C. Strukturë e thjeshtë dhe reaktivitet i ulët. Digjen duke formuar CO₂ dhe H₂O. Alkanet e para janë gazra; me rritje të zinxhirit bëhen lëngje ose të ngurta. Shembuj: metani, propani — përdoren si lëndë djegëse.'},
+  {formula:'CₙH₂ₙ₋₂', name:'Alkinet', molType:'alkine', desc:'Hidrokarbure të pangopura me të paktën një lidhje trefishe C≡C. Strukturë lineare, shumë reaktive. Digjen duke formuar CO₂ dhe H₂O. Marrin pjesë në reaksione shtimi: hidrogjenimi dhe halogjenimi. Acetileni përdoret gjerësisht për saldim dhe sinteza kimike.'},
+  {formula:'CₙH₂ₙ', name:'Alkenet', molType:'alkene', desc:'Hidrokarbure të pangopura me të paktën një lidhje dyfishe C=C. Më reaktive se alkanet. Alkenet e thjeshta janë gazra, me zinxhir të gjatë bëhen lëngje. Marrin pjesë në reaksione shtimi. Eteni përdoret gjerësisht në industri për prodhimin e plastikës.'},
+  {formula:'CₙH₂ₙ₋₂', name:'Cikloalkenet', molType:'cikloalkene', desc:'Hidrokarbure ciklike të pangopura me të paktën një lidhje dyfishe C=C në strukturën unazore. Formulë e përgjithshme CₙH₂ₙ₋₂. Shembuj: ciklopenteni (C₅H₈) dhe ciklohekseni (C₆H₁₀). Më reaktive se cikloalkanet — marrin pjesë në reaksione shtese.'},
+  {formula:'CₙH₂ₙ', name:'Cikloalkanet', molType:'cikloalkane', desc:'Hidrokarbure të ngopura me strukturë unazore — vetëm lidhje teke midis atomeve të karbonit. Formulë e përgjithshme CₙH₂ₙ. Shembuj: ciklopropani, ciklobutani, ciklopentani, cikloheksani. Të qëndrueshme, jo shumë reaktive — përdoren si lëndë djegëse, tretës ose lëndë të para kimike.'},
+];
+const hcGrid = document.getElementById('hcGrid');
+hcData.forEach(hc => {
+  const div = document.createElement('div');
+  div.className = 'hc-card reveal';
+  div.innerHTML = `<div class="hc-formula">${hc.formula}</div><div class="hc-name">${hc.name}</div><div class="hc-desc">${hc.desc}</div><div class="hc-mol-wrap">${getMolSVG(hc.molType)}</div>`;
+  hcGrid.appendChild(div);
+});
+
+// ── OXYGEN COMPOUNDS ──
+const oxyData = [
+  {formula:'R–COOH',name:'Karboksilet',desc:'Grupi funksional –COOH, formulë R–COOH. Strukturë polare, pika vlimi të larta, formon lidhje hidrogjenore. Acidet e vegjël treten mirë në ujë. Shfaqin veti acide — japin jone H⁺. Përdoren gjerësisht në industri, ushqime, barna dhe materiale organike.'},
+  {formula:'R–CHO',name:'Aldehidet',desc:'Grupi funksional –CHO në fund të zinxhirit karbonik. Shumë reaktive dhe polare. Zakonisht lëngje me erë karakteristike. Oksidohen lehtë në acide karboksilike. Përdoren në industri, parfume, dezinfektues dhe sinteza organike.'},
+  {formula:'R–O–R\'',name:'Eteret',desc:'Strukturë R–O–R\', relativisht të qëndrueshme, polaritet i moderuar. Lëngje pa ngjyrë me erë karakteristike, pika vlimi të ulëta. Kimikisht pak reaktive — mund të formojnë perokside. Përdoren gjerësisht si tretës dhe në sinteza organike.'},
+  {formula:'R–CO–R\'',name:'Ketonet',desc:'Grupi karbonil (>C=O) i lidhur me dy grupe alkilike. Substanca polare, lëngje pa ngjyrë me erë karakteristike. Tretshmëria zvogëlohet me rritjen e zinxhirit. Relativisht të qëndrueshme, mund të reduktohen në alkoole. Tretës dhe materiale farmaceutike.'},
+  {formula:'R–COOH + ROH',name:'Acidet Karboksilike',desc:'Grupi funksional karboksil (–COOH) — dy atome oksigjeni. U jep veti acidike. Shembuj: acidi formik (HCOOH) dhe acidi acetik (CH₃COOH). Të rëndësishme në kimi dhe biologji. Përdoren gjerësisht në industri ushqimore, farmaceutike dhe kimike.'},
+  {formula:'R–COO–R\'',name:'Esteret',desc:'Formohen nga reaksioni midis acidit karboksilik dhe alkoolit. Grupi funksional –COO–. Zakonisht erë e këndshme — përdoren gjerësisht në parfume dhe ushqim si aroma artificiale. Gjenden edhe natyrshëm në fruta dhe vajra esencialë. Tretës, plastifikues dhe prodhim lipidesh.'},
+  {formula:'R–OH',name:'Alkooli',desc:'Grupi funksional hidroksil –OH, formulë R–OH. Zakonisht të tretshëm në ujë. Etanoli (C₂H₅OH) përdoret gjerësisht si dezinfektues dhe si lëndë e parë industriale. Metanoli është helmues. Formojnë lidhje hidrogjenore ndërmolekulare.'},
+];
+const oxyGrid = document.getElementById('oxyGrid');
+oxyData.forEach(ox => {
+  const div = document.createElement('div');
+  div.className = 'oxy-block reveal';
+  div.innerHTML = `<div class="oxy-formula">${ox.formula}</div><div class="oxy-name">${ox.name}</div><div class="oxy-desc">${ox.desc}</div>`;
+  oxyGrid.appendChild(div);
+});
+
+// ── MACROMOLECULES ──
+const macroData = [
+  {name:'Najlon',type:'sintetike',desc:'Polimer sintetik i familjes poliamide, i njohur për forcën, elasticitetin dhe qëndrueshmërinë. Formohet nga polimerizimi me lidhje amide — të ngjashme me lidhjet peptide. Përdoret gjerësisht në tekstile, veshje, litarë, dhe pjesë mekanike. Rezistent ndaj fërkimit dhe agjentëve kimikë.'},
+  {name:'Poliester',type:'sintetike',desc:'Polimer sintetik me lidhje estere midis njësive përsëritëse. Formohet nga polimerizimi midis acidit dhe alkoolit. PET-i, lloji më i njohur, përdoret për shishe pijesh. Gjerësisht në tekstile për veshje rezistente ndaj rrudhosjes dhe paketimet ushqimore. Qëndrueshmëri e lartë, kosto e ulët.'},
+  {name:'Acide Nukleike',type:'biologjike',desc:'Makromolekula që ruajnë dhe transmetojnë informacionin gjenetik. Përbëhen nga nukleotide — bazë azotike, sheqer dhe grup fosfat. ADN-ja (spirale e dyfishtë) mban informacionin gjenetik. ARN-ja ndihmon në sintezën e proteinave. Thelbësore për rritjen, riprodhimin dhe funksionimin qelizor.'},
+  {name:'Teflon',type:'sintetike',desc:'Polimer sintetik fluoropolimer, i njohur për vetitë jo-ngjitëse dhe rezistencën e lartë ndaj nxehtësisë. Formohet nga polimerizimi i tetrafluoroetilenit — karboni lidhet fort me fluorin. Koeficient jashtëzakonisht i ulët fërkimi dhe inertësi kimike e plotë. Përdoret në enë kuzhine dhe izolime elektrike.'},
+  {name:'Sapun',type:'sintetike',desc:'Kripëra të acideve yndyrore, formohen nga reaksioni i saponifikimit: yndyrna ose vajra trajtohen me bazë të fortë. Molekulat kanë kokë hidrofile (lidhet me ujin) dhe bisht hidrofob (lidhet me yndyrën). Ulin tensionin sipërfaqësor dhe emulsojnë papastërtitë. Thelbësore për higjienën dhe pastërtinë.'},
+  {name:'Proteina',type:'biologjike',desc:'Makromolekula biologjike nga karboni, hidrogjeni, oksigjeni dhe azoti. Formohen nga aminoacide përmes lidhjeve peptidike. Forma nga vargu linear te strukturat 3D komplekse. Ndërtojnë muskujt dhe indet, funksionojnë si enzima, transportojnë lëndë dhe mbrojnë imunitetin. Thelbësore për mbijetesën.'},
+  {name:'Karbohidratet',type:'biologjike',desc:'Makromolekula organike me karbon, hidrogjen dhe oksigjen — burimi parësor i energjisë. Formohen nga sheqerna të thjeshta përmes lidhjeve glikozidike. Tre lloje: monosakaride, disakaride dhe polisakaride (niseshte, celulozë). Rol energjetik dhe strukturor — thelbësore për rritjen dhe funksionimin qelizor.'},
+  {name:'Lipidet',type:'biologjike',desc:'Makromolekula organike hidrofobe — nuk treten në ujë. Përfshijnë yndyrnat, vajrat dhe steroidet. Formohen nga gliceroli dhe acidet yndyrore. Rezervë afatgjatë energjetike, izolues termik, mbrojtës organesh, dhe ndërtues membranash qelizore. Luajnë rol kyç në prodhimin e hormoneve rregulluese.'},
+  {name:'Vitaminat',type:'biologjike',desc:'Mikronutrientë organikë me struktura të ndryshme kimike — rregullatorë parësorë të proceseve metabolike. Nuk prodhohen mjaftueshëm nga trupi — duhen nga ushqimi. Forcojnë sistemin imunitar, ndihmojnë shikimin dhe prodhimin e energjisë. Thelbësore për rritjen, zhvillimin dhe mirëfunksionimin ditor.'},
+];
+const macroGrid = document.getElementById('macroGrid');
+macroData.forEach(m => {
+  const div = document.createElement('div');
+  div.className = `macro-card reveal show`;
+  div.setAttribute('data-type', m.type);
+  div.innerHTML = `<span class="macro-type-badge badge-${m.type}">${m.type}</span><div class="macro-name">${m.name}</div><div class="macro-desc">${m.desc}</div>`;
+  macroGrid.appendChild(div);
+});
+function filterMacro(type) {
+  document.querySelectorAll('.macro-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.macro-card').forEach(c => {
+    if (type === 'all' || c.getAttribute('data-type') === type) c.classList.add('show');
+    else c.classList.remove('show');
+  });
+}
+
+// ── FAKTE ──
+const fakteData = [
+  "Organic Chemistry është dega e kimisë që studion përbërjet që përmbajnë karbon. Karboni ka aftësinë të formojë miliona kombinime të ndryshme, prandaj ekzistojnë shumë substanca organike në natyrë dhe në industri.",
+  "Hidrokarburet janë përbërje të formuara vetëm nga karboni dhe hidrogjeni. Ato ndahen në alkane, alkene, alkine dhe arene, ku secili grup ka strukturë dhe përdorime të ndryshme në jetën e përditshme.",
+  "Alkanet përmbajnë vetëm lidhje teke midis atomeve të karbonit dhe përdoren shpesh si lëndë djegëse. Metani dhe propani janë disa nga alkanet më të njohura që përdoren për gatim dhe ngrohje.",
+  "Alkenet dhe alkinet janë hidrokarbure më reaktive sepse përmbajnë lidhje dyfishe ose trefishe. Këto përbërje përdoren shumë në industrinë kimike për prodhimin e plastikës dhe materialeve të tjera sintetike.",
+  "Përbërjet organike që përmbajnë oksigjen, si alkoolet, aldehidet dhe acidet karboksilike, kanë rëndësi të madhe në jetën e përditshme. Etanoli përdoret në dezinfektues dhe pije alkoolike, ndërsa acidi acetik është përbërësi kryesor i uthullës.",
+  "Karbohidratet janë makromolekula biologjike që shërbejnë si burimi kryesor i energjisë për organizmin. Ushqime si buka, orizi dhe frutat përmbajnë shumë karbohidrate që trupi i shndërron në energji.",
+  "Proteinat janë makromolekula biologjike të ndërtuara nga aminoacidet dhe janë shumë të rëndësishme për trupin e njeriut. Ato ndihmojnë në rritjen e muskujve, riparimin e indeve dhe funksionimin e enzimave.",
+  "Lipidet, si yndyrnat dhe vajrat, janë përbërje organike që ruajnë energji dhe mbrojnë organet e trupit. Ato gjithashtu ndihmojnë në ruajtjen e temperaturës së organizmit.",
+  "Plastika është një nga polimerët sintetikë më të përdorur në botë. Ajo prodhohet nga reaksione të Organic Chemistry dhe përdoret në shishe, qese, pajisje elektronike dhe shumë produkte të tjera.",
+  "Kimia organike ka një rol shumë të madh në industrinë moderne, sepse përmes saj prodhohen shumë materiale dhe produkte të përdorimit të përditshëm. Nga reaksionet organike krijohen plastikat, fibrat sintetike, detergjentët, ngjyrat dhe shumë produkte farmaceutike."
+];
+const fakteGrid = document.getElementById('fakteGrid');
+fakteData.forEach((f,i) => {
+  const div = document.createElement('div');
+  div.className = 'fakt-card reveal';
+  div.innerHTML = `<div class="fakt-num">0${i+1}</div><div class="fakt-text">${f}</div>`;
+  fakteGrid.appendChild(div);
+});
+
+// ── DETECTIVE GAME ──
+function drawSVG(type) {
+  const svgs = {
+    methane: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="40" y1="30" x2="40" y2="10" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="40" y2="50" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="20" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="60" y2="30" stroke="#52b788" stroke-width="1.5"/><circle cx="40" cy="30" r="8" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="40" y="34" text-anchor="middle" fill="#52b788" font-size="9" font-family="monospace">C</text><text x="40" y="8" text-anchor="middle" fill="#95d5b2" font-size="7">H</text><text x="40" y="56" text-anchor="middle" fill="#95d5b2" font-size="7">H</text><text x="15" y="33" text-anchor="middle" fill="#95d5b2" font-size="7">H</text><text x="65" y="33" text-anchor="middle" fill="#95d5b2" font-size="7">H</text></svg>`,
+    ethane: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="25" y1="30" x2="55" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="12" y2="18" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="12" y2="42" stroke="#52b788" stroke-width="1.5"/><line x1="55" y1="30" x2="68" y2="18" stroke="#52b788" stroke-width="1.5"/><line x1="55" y1="30" x2="68" y2="42" stroke="#52b788" stroke-width="1.5"/><circle cx="25" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="55" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="25" y="33" text-anchor="middle" fill="#52b788" font-size="8" font-family="monospace">C</text><text x="55" y="33" text-anchor="middle" fill="#52b788" font-size="8" font-family="monospace">C</text><text x="8" y="17" fill="#95d5b2" font-size="7">H</text><text x="8" y="45" fill="#95d5b2" font-size="7">H</text><text x="66" y="17" fill="#95d5b2" font-size="7">H</text><text x="66" y="45" fill="#95d5b2" font-size="7">H</text></svg>`,
+    propane: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="15" y1="30" x2="40" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="65" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="15" y1="30" x2="8" y2="20" stroke="#52b788" stroke-width="1.5"/><line x1="15" y1="30" x2="8" y2="40" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="30" x2="72" y2="20" stroke="#52b788" stroke-width="1.5"/><line x1="65" y1="30" x2="72" y2="40" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="40" y2="18" stroke="#52b788" stroke-width="1.5"/><circle cx="15" cy="30" r="6" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="40" cy="30" r="6" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="65" cy="30" r="6" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="15" y="33" text-anchor="middle" fill="#52b788" font-size="7" font-family="monospace">C</text><text x="40" y="33" text-anchor="middle" fill="#52b788" font-size="7" font-family="monospace">C</text><text x="65" y="33" text-anchor="middle" fill="#52b788" font-size="7" font-family="monospace">C</text><text x="40" y="15" text-anchor="middle" fill="#95d5b2" font-size="7">H</text></svg>`,
+    ethylene: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="25" y1="28" x2="55" y2="28" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="32" x2="55" y2="32" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="10" y2="18" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="10" y2="42" stroke="#52b788" stroke-width="1.5"/><line x1="55" y1="30" x2="70" y2="18" stroke="#52b788" stroke-width="1.5"/><line x1="55" y1="30" x2="70" y2="42" stroke="#52b788" stroke-width="1.5"/><circle cx="25" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="55" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="25" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="55" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="6" y="17" fill="#95d5b2" font-size="7">H</text><text x="6" y="45" fill="#95d5b2" font-size="7">H</text><text x="68" y="17" fill="#95d5b2" font-size="7">H</text><text x="68" y="45" fill="#95d5b2" font-size="7">H</text><text x="40" y="22" text-anchor="middle" fill="#e9c46a" font-size="7">=</text></svg>`,
+    acetylene: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="25" y1="27" x2="55" y2="27" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="55" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="33" x2="55" y2="33" stroke="#52b788" stroke-width="1.5"/><line x1="25" y1="30" x2="10" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="55" y1="30" x2="70" y2="30" stroke="#52b788" stroke-width="1.5"/><circle cx="25" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="55" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><text x="25" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="55" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="6" y="33" text-anchor="middle" fill="#95d5b2" font-size="7">H</text><text x="74" y="33" text-anchor="middle" fill="#95d5b2" font-size="7">H</text><text x="40" y="22" text-anchor="middle" fill="#e9c46a" font-size="7">≡</text></svg>`,
+    ethanol: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="18" y1="30" x2="40" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="60" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="60" y1="30" x2="72" y2="20" stroke="#e9c46a" stroke-width="1.5"/><line x1="18" y1="30" x2="8" y2="20" stroke="#52b788" stroke-width="1.5"/><line x1="18" y1="30" x2="8" y2="40" stroke="#52b788" stroke-width="1.5"/><line x1="40" y1="30" x2="40" y2="18" stroke="#52b788" stroke-width="1.5"/><circle cx="18" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="40" cy="30" r="7" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="60" cy="30" r="7" fill="#1a3d2b" stroke="#e9c46a" stroke-width="1.5"/><text x="18" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="40" y="33" text-anchor="middle" fill="#52b788" font-size="8">C</text><text x="60" y="33" text-anchor="middle" fill="#e9c46a" font-size="8">O</text><text x="76" y="19" fill="#95d5b2" font-size="7">H</text></svg>`,
+    aceticacid: `<svg width="80" height="60" viewBox="0 0 80 60" class="struct-svg"><line x1="15" y1="30" x2="38" y2="30" stroke="#52b788" stroke-width="1.5"/><line x1="38" y1="30" x2="58" y2="20" stroke="#52b788" stroke-width="1.5"/><line x1="38" y1="30" x2="58" y2="40" stroke="#e9c46a" stroke-width="1.5"/><line x1="56" y1="38" x2="56" y2="22" stroke="#e9c46a" stroke-width="1.5"/><line x1="58" y1="40" x2="70" y2="48" stroke="#95d5b2" stroke-width="1.5"/><circle cx="15" cy="30" r="6" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="38" cy="30" r="6" fill="#1a3d2b" stroke="#52b788" stroke-width="1.5"/><circle cx="58" cy="20" r="6" fill="#1a3d2b" stroke="#e9c46a" stroke-width="1.5"/><circle cx="58" cy="40" r="6" fill="#1a3d2b" stroke="#e9c46a" stroke-width="1.5"/><text x="15" y="33" text-anchor="middle" fill="#52b788" font-size="7">C</text><text x="38" y="33" text-anchor="middle" fill="#52b788" font-size="7">C</text><text x="58" y="23" text-anchor="middle" fill="#e9c46a" font-size="7">O</text><text x="58" y="43" text-anchor="middle" fill="#e9c46a" font-size="7">O</text><text x="10" y="20" fill="#95d5b2" font-size="6">H₃</text><text x="72" y="51" fill="#95d5b2" font-size="7">H</text></svg>`,
+    benzene: `<svg width="80" height="70" viewBox="0 0 80 70" class="struct-svg"><polygon points="40,8 64,22 64,50 40,64 16,50 16,22" fill="none" stroke="#52b788" stroke-width="1.5"/><polygon points="40,18 56,27 56,45 40,54 24,45 24,27" fill="none" stroke="#e9c46a" stroke-width="1" stroke-dasharray="3,2"/><circle cx="40" cy="36" r="10" fill="none" stroke="#e9c46a" stroke-width="1" opacity="0.5"/><text x="40" y="40" text-anchor="middle" fill="#52b788" font-size="7">C₆H₆</text></svg>`,
+  };
+  return svgs[type] || `<svg width="80" height="60" viewBox="0 0 80 60"><text x="40" y="35" text-anchor="middle" fill="#52b788" font-size="10">?</text></svg>`;
+}
+
+const gameQuestions = {
+  1: [
+    {name:'Metani', hint:'Alkan me 1 karbon', correct:{formula:'CH₄',svg:drawSVG('methane')},wrong:[{formula:'C₂H₆',svg:drawSVG('ethane')},{formula:'C₂H₄',svg:drawSVG('ethylene')}]},
+    {name:'Etani', hint:'Alkan me 2 karbonë', correct:{formula:'C₂H₆',svg:drawSVG('ethane')},wrong:[{formula:'CH₄',svg:drawSVG('methane')},{formula:'C₃H₈',svg:drawSVG('propane')}]},
+    {name:'Propani', hint:'Gaz gatimi — alkan me 3 karbonë', correct:{formula:'C₃H₈',svg:drawSVG('propane')},wrong:[{formula:'CH₄',svg:drawSVG('methane')},{formula:'C₂H₄',svg:drawSVG('ethylene')}]},
+  ],
+  2: [
+    {name:'Etanoli', hint:'Alkooli i pijeve — grupi –OH', correct:{formula:'C₂H₅OH',svg:drawSVG('ethanol')},wrong:[{formula:'CH₄',svg:drawSVG('methane')},{formula:'CH₃COOH',svg:drawSVG('aceticacid')}]},
+    {name:'Acid Acetik', hint:'Uthulla — grupi –COOH', correct:{formula:'CH₃COOH',svg:drawSVG('aceticacid')},wrong:[{formula:'C₂H₅OH',svg:drawSVG('ethanol')},{formula:'CH₄',svg:drawSVG('methane')}]},
+    {name:'Etileni', hint:'Alken me lidhje të dyfishtë', correct:{formula:'C₂H₄',svg:drawSVG('ethylene')},wrong:[{formula:'C₂H₆',svg:drawSVG('ethane')},{formula:'C₂H₂',svg:drawSVG('acetylene')}]},
+  ],
+  3: [
+    {name:'Benzeni', hint:'Unazë aromatike me 6 karbonë', correct:{formula:'C₆H₆',svg:drawSVG('benzene')},wrong:[{formula:'C₂H₅OH',svg:drawSVG('ethanol')},{formula:'C₃H₈',svg:drawSVG('propane')}]},
+    {name:'Acetileni', hint:'Alkin me lidhje të trefishe', correct:{formula:'C₂H₂',svg:drawSVG('acetylene')},wrong:[{formula:'C₂H₄',svg:drawSVG('ethylene')},{formula:'C₂H₆',svg:drawSVG('ethane')}]},
+    {name:'Acidi Acetik', hint:'Grupi funksional –COOH', correct:{formula:'CH₃COOH',svg:drawSVG('aceticacid')},wrong:[{formula:'C₆H₆',svg:drawSVG('benzene')},{formula:'C₂H₅OH',svg:drawSVG('ethanol')}]},
+  ]
+};
+
+let gMode = 'normal', gScore = 0, gStreak = 0, gBest = 0, gLevel = 1;
+try { gBest = parseInt(localStorage.getItem('gameBest')||'0'); } catch(e){}
+let gCurrentQ = null, gAnswered = false, gTimerInterval = null, gQIdx = 0;
+let hintUsed = false;
+document.getElementById('gBest').textContent = gBest;
+
+function setMode(mode) {
+  gMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  const ids = {normal:'modeNormal',timeattack:'modeTimeattack',hard:'modeHard'};
+  document.getElementById(ids[mode]).classList.add('active');
+  if (mode === 'hard') { gLevel = 3; } else { gLevel = 1; }
+  gScore = 0; gStreak = 0; gQIdx = 0;
+  document.getElementById('gScore').textContent = 0;
+  document.getElementById('gStreak').textContent = 0;
+  document.getElementById('gLevel').textContent = gLevel;
+  renderGameQuestion();
+}
+
+function renderGameQuestion() {
+  clearInterval(gTimerInterval);
+  gAnswered = false; hintUsed = false;
+  document.getElementById('gameCard').style.display = 'block';
+  document.getElementById('gameRankDisplay').style.display = 'none';
+  document.getElementById('gameNextBtn').style.display = 'none';
+  document.getElementById('gameFeedback').className = 'game-feedback';
+  document.getElementById('hintBtn').disabled = false;
+  document.getElementById('skipBtn').disabled = false;
+  document.getElementById('streakMsg').textContent = gStreak >= 3 ? `🔥 Streak x${gStreak}! +${gStreak*2} bonus!` : '';
+
+  const qs = gameQuestions[gLevel] || gameQuestions[1];
+  gCurrentQ = qs[gQIdx % qs.length];
+  gQIdx++;
+
+  const levelNames = {1:'Level 1 — Alkanet', 2:'Level 2 — Alkoolet & Acidet', 3:'Level 3 — Molekula Komplekse'};
+  document.getElementById('gameLevelBadge').textContent = levelNames[gLevel];
+  document.getElementById('gCompound').textContent = gCurrentQ.name;
+  document.getElementById('gHint').textContent = gCurrentQ.hint;
+
+  const opts = [{...gCurrentQ.correct, isCorrect: true}, ...gCurrentQ.wrong.map(w=>({...w,isCorrect:false}))];
+  for (let i = opts.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+
+  const container = document.getElementById('structOptions');
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'struct-btn';
+    // Only show formula and SVG — no label/name
+    btn.innerHTML = `<div class="struct-formula">${opt.formula}</div>${opt.svg}`;
+    btn.onclick = () => selectGameAnswer(btn, opt.isCorrect, opt);
+    container.appendChild(btn);
+  });
+
+  const timerEl = document.getElementById('gameTimer');
+  if (gMode === 'timeattack') {
+    let t = 10;
+    timerEl.classList.add('active');
+    document.getElementById('timerNum').textContent = t;
+    timerEl.classList.remove('urgent');
+    gTimerInterval = setInterval(() => {
+      t--;
+      document.getElementById('timerNum').textContent = t;
+      if (t <= 3) timerEl.classList.add('urgent');
+      if (t <= 0) { clearInterval(gTimerInterval); timeUp(); }
+    }, 1000);
+  } else {
+    timerEl.classList.remove('active');
+  }
+}
+
+function timeUp() {
+  if (gAnswered) return;
+  gAnswered = true;
+  gStreak = 0;
+  document.getElementById('gStreak').textContent = 0;
+  document.querySelectorAll('.struct-btn').forEach(b => b.disabled = true);
+  document.querySelectorAll('.struct-btn').forEach(b => {
+    if (b.querySelector('.struct-formula').textContent === gCurrentQ.correct.formula) b.classList.add('correct-anim');
+  });
+  const fb = document.getElementById('gameFeedback');
+  fb.textContent = '⏱ Koha mbaroi! Përgjigja e saktë: ' + gCurrentQ.correct.formula;
+  fb.className = 'game-feedback fail show';
+  document.getElementById('gameNextBtn').style.display = 'inline-block';
+  checkLevelUp();
+}
+
+function selectGameAnswer(btn, isCorrect, opt) {
+  if (gAnswered) return;
+  gAnswered = true;
+  clearInterval(gTimerInterval);
+  document.querySelectorAll('.struct-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('gameFeedback');
+  if (isCorrect) {
+    gStreak++;
+    const bonus = gStreak >= 3 ? gStreak * 2 : 0;
+    gScore += 10 + bonus;
+    btn.classList.add('correct-anim');
+    fb.textContent = `✓ Saktë! +10 pikë${bonus ? ' + bonus '+bonus+'!' : ''} ${gStreak >= 3 ? '🔥 Streak x'+gStreak : ''}`;
+    fb.className = 'game-feedback ok show';
+  } else {
+    gStreak = 0;
+    gScore = Math.max(0, gScore - 5);
+    btn.classList.add('wrong-anim');
+    document.querySelectorAll('.struct-btn').forEach(b => {
+      if (b.querySelector('.struct-formula').textContent === gCurrentQ.correct.formula) b.classList.add('correct-anim');
+    });
+    fb.textContent = '✗ Jo saktë! -5 pikë. Saktë ishte: ' + gCurrentQ.correct.formula;
+    fb.className = 'game-feedback fail show';
+  }
+  gScore = Math.max(0, gScore);
+  document.getElementById('gScore').textContent = gScore;
+  document.getElementById('gStreak').textContent = gStreak;
+  document.getElementById('streakMsg').textContent = gStreak >= 3 ? `🔥 Streak x${gStreak}!` : '';
+  document.getElementById('gameNextBtn').style.display = 'inline-block';
+  checkLevelUp();
+  if (gScore > gBest) { gBest = gScore; try{localStorage.setItem('gameBest', gBest);}catch(e){} document.getElementById('gBest').textContent = gBest; }
+}
+
+function checkLevelUp() {
+  if (gScore >= 50 && gLevel < 2) { gLevel = 2; gQIdx = 0; document.getElementById('gLevel').textContent = 2; }
+  if (gScore >= 120 && gLevel < 3) { gLevel = 3; gQIdx = 0; document.getElementById('gLevel').textContent = 3; }
+  if (gScore >= 300) { endGame(); }
+}
+
+function useHint() {
+  if (hintUsed || gAnswered) return;
+  hintUsed = true;
+  document.getElementById('hintBtn').disabled = true;
+  const btns = document.querySelectorAll('.struct-btn:not([disabled])');
+  const wrongBtns = Array.from(btns).filter(b => b.querySelector('.struct-formula').textContent !== gCurrentQ.correct.formula);
+  if (wrongBtns.length > 0) wrongBtns[0].style.opacity = '0.2';
+  gScore = Math.max(0, gScore - 2);
+  document.getElementById('gScore').textContent = gScore;
+  const fb = document.getElementById('gameFeedback');
+  fb.textContent = '💡 Hint: ' + gCurrentQ.hint + ' (-2 pikë)';
+  fb.className = 'game-feedback ok show';
+}
+
+function skipQuestion() {
+  if (gAnswered) return;
+  gAnswered = true;
+  clearInterval(gTimerInterval);
+  gScore = Math.max(0, gScore - 5);
+  gStreak = 0;
+  document.getElementById('gScore').textContent = gScore;
+  document.getElementById('gStreak').textContent = 0;
+  document.getElementById('skipBtn').disabled = true;
+  document.querySelectorAll('.struct-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('gameFeedback');
+  fb.textContent = '⏭ Skip! -5 pikë. Saktë ishte: ' + gCurrentQ.correct.formula;
+  fb.className = 'game-feedback fail show';
+  document.getElementById('gameNextBtn').style.display = 'inline-block';
+}
+
+function nextGameQuestion() { renderGameQuestion(); }
+
+function endGame() {
+  clearInterval(gTimerInterval);
+  document.getElementById('gameCard').style.display = 'none';
+  document.getElementById('gameRankDisplay').style.display = 'block';
+  document.getElementById('rankScore').textContent = gScore;
+  let title, sub;
+  if (gScore >= 300) { title = '🏆 Master of Molecules'; sub = 'Arrite majën! Ti je kimist ekspert!'; }
+  else if (gScore >= 200) { title = '🥇 Organic Expert'; sub = 'Shkëlqyer! Njohuri të thella kimie.'; }
+  else { title = '🧪 Junior Chemist'; sub = 'Fillim i mirë! Vazhdo të praktikohesh.'; }
+  document.getElementById('rankTitle').textContent = title;
+  document.getElementById('rankSub').textContent = sub;
+}
+
+function showRanks() {
+  alert(`🏆 Titujt:\n\n🧪 Junior Chemist: 0-99 pikë\n🥈 Rising Star: 100-199 pikë\n🥇 Organic Expert: 200-299 pikë\n🏆 Master of Molecules: 300+ pikë\n\nRekord juaj: ${gBest} pikë`);
+}
+
+function restartGame() {
+  gScore = 0; gStreak = 0; gLevel = 1; gQIdx = 0;
+  document.getElementById('gScore').textContent = 0;
+  document.getElementById('gStreak').textContent = 0;
+  document.getElementById('gLevel').textContent = 1;
+  document.getElementById('streakMsg').textContent = '';
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('modeNormal').classList.add('active');
+  gMode = 'normal';
+  renderGameQuestion();
+}
+
+renderGameQuestion();
+
+// ── QUIZ — 100 pyetje, 10 grupe me 10 pyetje secili ──
+const allQuestions = [
+  // GRUP 1 (1-10)
+  {q:'Cili element është baza e kimisë organike?',opts:['A) Oksigjeni','B) Karboni','C) Azoti','D) Squfuri'],ans:1},
+  {q:'Sa lidhje kovalente formon zakonisht karboni?',opts:['A) 2','B) 3','C) 4','D) 5'],ans:2},
+  {q:'Cila është formula e metanit?',opts:['A) CH₄','B) C₂H₆','C) C₃H₈','D) CH₃OH'],ans:0},
+  {q:'Metani bën pjesë te:',opts:['A) Alkenet','B) Alkinet','C) Alkanet','D) Aromatiket'],ans:2},
+  {q:'Formula e etanit është:',opts:['A) C₂H₂','B) C₂H₄','C) C₂H₆','D) C₂H₅OH'],ans:2},
+  {q:'Alkanet kanë:',opts:['A) Vetëm lidhje teke','B) Një lidhje dyfishe','C) Një lidhje trefishe','D) Unazë aromatike'],ans:0},
+  {q:'Formula e përgjithshme e alkaneve është:',opts:['A) CnH₂n','B) CnH₂n+2','C) CnH₂n−2','D) CnHn'],ans:1},
+  {q:'Cili është alkani me 3 atome karboni?',opts:['A) Metani','B) Etani','C) Propani','D) Butani'],ans:2},
+  {q:'Cili është alkani me 4 atome karboni?',opts:['A) Butani','B) Pentani','C) Heksani','D) Heptani'],ans:0},
+  {q:'Alkenet përmbajnë:',opts:['A) Lidhje teke','B) Lidhje dyfishe','C) Lidhje trefishe','D) Jonë'],ans:1},
+  // GRUP 2 (11-20)
+  {q:'Formula e etenit është:',opts:['A) C₂H₆','B) C₂H₄','C) C₂H₂','D) C₃H₆'],ans:1},
+  {q:'Formula e përgjithshme e alkeneve është:',opts:['A) CnH₂n','B) CnH₂n+2','C) CnH₂n−2','D) CnHn'],ans:0},
+  {q:'Alkinet përmbajnë:',opts:['A) Lidhje teke','B) Lidhje dyfishe','C) Lidhje trefishe','D) Grup hidroksil'],ans:2},
+  {q:'Formula e etinit është:',opts:['A) C₂H₂','B) C₂H₄','C) C₂H₆','D) CH₄'],ans:0},
+  {q:'Formula e përgjithshme e alkineve është:',opts:['A) CnH₂n','B) CnH₂n+2','C) CnH₂n−2','D) CnHn+2'],ans:2},
+  {q:'Benzeni bën pjesë te:',opts:['A) Alkanet','B) Alkenet','C) Alkinet','D) Hidrokarburet aromatike'],ans:3},
+  {q:'Formula e benzenit është:',opts:['A) C₆H₆','B) C₆H₁₂','C) C₆H₁₄','D) C₅H₆'],ans:0},
+  {q:'Cila është një veti e hidrokarbureve?',opts:['A) Treten mirë në ujë','B) Nuk përmbajnë karbon','C) Janë të djegshme','D) Janë metale'],ans:2},
+  {q:'Procesi i djegies së hidrokarbureve prodhon:',opts:['A) CO₂ dhe H₂O','B) NaCl','C) HCl','D) NH₃'],ans:0},
+  {q:'Burimi kryesor i hidrokarbureve është:',opts:['A) Nafta','B) Uji','C) Ajri','D) Kripa'],ans:0},
+  // GRUP 3 (21-30)
+  {q:'Alkooli përmban grupin:',opts:['A) –COOH','B) –OH','C) –CHO','D) –NH₂'],ans:1},
+  {q:'Formula e etanolit është:',opts:['A) CH₃OH','B) C₂H₅OH','C) CH₄','D) C₂H₆'],ans:1},
+  {q:'Metanoli përdoret shpesh si:',opts:['A) Karburant','B) Pleh','C) Kripë','D) Metal'],ans:0},
+  {q:'Alkoolet janë përbërje që përmbajnë:',opts:['A) Oksigjen','B) Hekur','C) Kalcium','D) Natrium'],ans:0},
+  {q:'Glicerina është:',opts:['A) Alkin','B) Alkan','C) Alkool','D) Ester'],ans:2},
+  {q:'Aldehidet përmbajnë grupin:',opts:['A) –CHO','B) –OH','C) –COOH','D) –NH₂'],ans:0},
+  {q:'Metanali njihet ndryshe si:',opts:['A) Formaldehid','B) Aceton','C) Etanol','D) Benzen'],ans:0},
+  {q:'Ketonet përmbajnë grupin:',opts:['A) –CO–','B) –OH','C) –COOH','D) –CHO'],ans:0},
+  {q:'Acetoni është:',opts:['A) Alkool','B) Keton','C) Ester','D) Alkan'],ans:1},
+  {q:'Acidet karboksilike përmbajnë grupin:',opts:['A) –OH','B) –CHO','C) –COOH','D) –NH₂'],ans:2},
+  // GRUP 4 (31-40)
+  {q:'Formula e acidit acetik është:',opts:['A) CH₃COOH','B) CH₄','C) C₂H₅OH','D) HCOOH'],ans:0},
+  {q:'Uthulla përmban kryesisht:',opts:['A) Acid acetik','B) Acid sulfurik','C) Etanol','D) Aceton'],ans:0},
+  {q:'Esteret formohen nga reaksioni midis:',opts:['A) Alkanit dhe ujit','B) Alkoolit dhe acidit karboksilik','C) Benzenit dhe oksigjenit','D) Alkenit dhe azotit'],ans:1},
+  {q:'Esteret kanë zakonisht:',opts:['A) Erë të këndshme','B) Ngjyrë të zezë','C) Shije të kripur','D) Veti metalike'],ans:0},
+  {q:'Formula e grupit ester është:',opts:['A) –COO–','B) –OH','C) –CHO','D) –NH₂'],ans:0},
+  {q:'Eteret përmbajnë grupin:',opts:['A) R–O–R','B) –COOH','C) –CHO','D) –NH₂'],ans:0},
+  {q:'Përbërjet organike që përmbajnë oksigjen janë:',opts:['A) Alkoolet','B) Aldehidet','C) Ketonet','D) Të gjitha'],ans:3},
+  {q:'Karbohidratet përmbajnë:',opts:['A) C, H, O','B) C, H','C) H, O','D) C, N'],ans:0},
+  {q:'Glukoza është:',opts:['A) Monosaharid','B) Disaharid','C) Polisaharid','D) Proteinë'],ans:0},
+  {q:'Formula e glukozës është:',opts:['A) C₆H₁₂O₆','B) C₂H₆O','C) C₆H₆','D) C₁₂H₂₂O₁₁'],ans:0},
+  // GRUP 5 (41-50)
+  {q:'Fruktoza është:',opts:['A) Monosaharid','B) Proteinë','C) Lipid','D) Polimer'],ans:0},
+  {q:'Sakaroza është:',opts:['A) Monosaharid','B) Disaharid','C) Polisaharid','D) Lipid'],ans:1},
+  {q:'Niseshteja është:',opts:['A) Disaharid','B) Polisaharid','C) Proteinë','D) Ester'],ans:1},
+  {q:'Celuloza gjendet kryesisht te:',opts:['A) Bimët','B) Kafshët','C) Metalet','D) Mineralet'],ans:0},
+  {q:'Glikogjeni ruhet te:',opts:['A) Bimët','B) Kafshët','C) Bakteret','D) Algat'],ans:1},
+  {q:'Lipidet njihen si:',opts:['A) Yndyrna','B) Sheqerna','C) Proteina','D) Acide'],ans:0},
+  {q:'Lipidet nuk treten mirë në:',opts:['A) Vaj','B) Benzinë','C) Ujë','D) Eter'],ans:2},
+  {q:'Një funksion i lipideve është:',opts:['A) Ruajtja e energjisë','B) Frymëmarrja','C) Fotosinteza','D) Djegia'],ans:0},
+  {q:'Trigliceridet përbëhen nga:',opts:['A) Glicerinë dhe acide yndyrore','B) Glukozë','C) Aminoacide','D) Celulozë'],ans:0},
+  {q:'Proteinat ndërtohen nga:',opts:['A) Acide yndyrore','B) Monosaharide','C) Aminoacide','D) Celulozë'],ans:2},
+  // GRUP 6 (51-60)
+  {q:'Lidhja midis aminoacideve quhet:',opts:['A) Jonike','B) Peptidike','C) Metalike','D) Dyfishe'],ans:1},
+  {q:'Proteinat përmbajnë zakonisht:',opts:['A) Azot','B) Hekur','C) Natrium','D) Kalcium'],ans:0},
+  {q:'Hemoglobina është:',opts:['A) Proteinë','B) Lipid','C) Karbohidrat','D) Ester'],ans:0},
+  {q:'Enzimat janë:',opts:['A) Proteina','B) Lipide','C) Hidrokarbure','D) Alkanë'],ans:0},
+  {q:'Funksioni kryesor i enzimave është:',opts:['A) Katalizimi i reaksioneve','B) Djegia','C) Tretja e metaleve','D) Formimi i kripërave'],ans:0},
+  {q:'Keratina gjendet te:',opts:['A) Flokët','B) Benzina','C) Nafta','D) Uji'],ans:0},
+  {q:'Kolagjeni është:',opts:['A) Proteinë strukturore','B) Sheqer','C) Ester','D) Alken'],ans:0},
+  {q:'Monomeri i proteinave është:',opts:['A) Aminoacidi','B) Glukoza','C) Eteni','D) Acidi acetik'],ans:0},
+  {q:'Polimerizimi është:',opts:['A) Shpërbërje','B) Bashkim i monomerëve','C) Djegie','D) Oksidim'],ans:1},
+  {q:'Polietileni formohet nga:',opts:['A) Eteni','B) Etani','C) Etini','D) Benzeni'],ans:0},
+  // GRUP 7 (61-70)
+  {q:'Polietileni përdoret shpesh për:',opts:['A) Qese plastike','B) Çimento','C) Xham','D) Hekur'],ans:0},
+  {q:'PVC është:',opts:['A) Polimer sintetik','B) Proteinë','C) Karbohidrat','D) Lipid'],ans:0},
+  {q:'Shkurtimi PVC vjen nga:',opts:['A) Polivinil kloruri','B) Polioksigjen karboni','C) Polietileni','D) Poliamidi'],ans:0},
+  {q:'Najloni është:',opts:['A) Polimer sintetik','B) Proteinë','C) Lipid','D) Alken'],ans:0},
+  {q:'Tefloni përdoret për:',opts:['A) Enë që nuk ngjisin','B) Plehra','C) Karburante','D) Kripëra'],ans:0},
+  {q:'Goma natyrore merret nga:',opts:['A) Lateksi','B) Nafta','C) Qymyri','D) Kripa'],ans:0},
+  {q:'Monomeri i polistirenit është:',opts:['A) Stireni','B) Eteni','C) Metani','D) Propani'],ans:0},
+  {q:'Makromolekulat janë:',opts:['A) Molekula shumë të mëdha','B) Atome','C) Jone','D) Elemente'],ans:0},
+  {q:'Celuloza është:',opts:['A) Polimer natyror','B) Polimer sintetik','C) Metal','D) Alkin'],ans:0},
+  {q:'Najloni përdoret në:',opts:['A) Tekstile','B) Beton','C) Qelq','D) Kripë'],ans:0},
+  // GRUP 8 (71-80)
+  {q:'Karboni mund të formojë:',opts:['A) Zinxhirë të gjatë','B) Vetëm një lidhje','C) Vetëm kripëra','D) Vetëm gaze'],ans:0},
+  {q:'Izomerët kanë:',opts:['A) Të njëjtën formulë molekulare','B) Të njëjtin emër','C) Të njëjtën masë atomike','D) Të njëjtin grup funksional gjithmonë'],ans:0},
+  {q:'Butani dhe izobutani janë:',opts:['A) Izomerë','B) Metale','C) Acide','D) Alkoolë'],ans:0},
+  {q:'Grupi funksional përcakton:',opts:['A) Vetitë kimike','B) Ngjyrën vetëm','C) Masën atomike','D) Numrin e protoneve'],ans:0},
+  {q:'Hidrokarburet përmbajnë vetëm:',opts:['A) Karbon dhe hidrogjen','B) Karbon dhe oksigjen','C) Hidrogjen dhe azot','D) Karbon dhe squfur'],ans:0},
+  {q:'Nafta është përzierje:',opts:['A) Hidrokarburesh','B) Proteinash','C) Lipidesh','D) Kripërash'],ans:0},
+  {q:'Gazi natyror përmban kryesisht:',opts:['A) Metan','B) Etanol','C) Aceton','D) Benzen'],ans:0},
+  {q:'Cili është alkooli më i thjeshtë?',opts:['A) Metanoli','B) Etanoli','C) Propanoli','D) Butanoli'],ans:0},
+  {q:'Acidi formik gjendet te:',opts:['A) Milingonat','B) Qumështi','C) Kripa','D) Nafta'],ans:0},
+  {q:'Acidi laktik formohet gjatë:',opts:['A) Aktivitetit fizik intensiv','B) Fotosintezës','C) Avullimit','D) Kristalizimit'],ans:0},
+  // GRUP 9 (81-90)
+  {q:'Polimerët natyrorë përfshijnë:',opts:['A) Celulozën','B) Najlonin','C) PVC-në','D) Teflonin'],ans:0},
+  {q:'Polimerët sintetikë prodhohen:',opts:['A) Në industri','B) Vetëm në natyrë','C) Në det','D) Në atmosferë'],ans:0},
+  {q:'Cili është disaharid?',opts:['A) Glukoza','B) Fruktoza','C) Sakaroza','D) Celuloza'],ans:2},
+  {q:'Karbohidratet janë burim:',opts:['A) Energjie','B) Hekuri','C) Kripës','D) Kalciumit'],ans:0},
+  {q:'Aminoacidet përmbajnë grupin:',opts:['A) Amino','B) Hidroksil vetëm','C) Ester','D) Eter'],ans:0},
+  {q:'Proteinat mund të shërbejnë si:',opts:['A) Enzima','B) Hormone','C) Material strukturor','D) Të gjitha'],ans:3},
+  {q:'Polietileni është:',opts:['A) Termoplastik','B) Proteinë','C) Disaharid','D) Ester'],ans:0},
+  {q:'Një shembull i hidrokarburit aromatik është:',opts:['A) Benzeni','B) Metani','C) Eteni','D) Etini'],ans:0},
+  {q:'Lidhja trefishe gjendet te:',opts:['A) Alkinet','B) Alkanet','C) Alkoolet','D) Esteret'],ans:0},
+  {q:'Lidhja dyfishe gjendet te:',opts:['A) Alkenet','B) Alkanet','C) Alkoolet','D) Ketonet'],ans:0},
+  // GRUP 10 (91-100)
+  {q:'Monomeri i PVC-së është:',opts:['A) Vinil kloruri','B) Eteni','C) Propeni','D) Metani'],ans:0},
+  {q:'Monomeri i najlonit është:',opts:['A) Diamina dhe acidi dikarboksilik','B) Glukoza','C) Fruktoza','D) Eteni'],ans:0},
+  {q:'Karbohidratet ruhen te bimët si:',opts:['A) Niseshte','B) Glicerinë','C) Proteina','D) Najlon'],ans:0},
+  {q:'Yndyrnat janë:',opts:['A) Lipide','B) Karbohidrate','C) Proteina','D) Alkine'],ans:0},
+  {q:'Acidet yndyrore janë pjesë e:',opts:['A) Lipideve','B) Alkeneve','C) Alkooleve','D) Aromatikëve'],ans:0},
+  {q:'Përbërja organike më e thjeshtë është:',opts:['A) Metani','B) Etani','C) Propani','D) Benzeni'],ans:0},
+  {q:'Karboni ndodhet në grupin:',opts:['A) 14','B) 1','C) 17','D) 18'],ans:0},
+  {q:'Përbërjet organike zakonisht kanë lidhje:',opts:['A) Kovalente','B) Jonike','C) Metalike','D) Nuk kanë lidhje'],ans:0},
+  {q:'Një shembull i makromolekulës biologjike është:',opts:['A) Proteinë','B) Metani','C) Eteni','D) Benzeni'],ans:0},
+  {q:'Cili është një polimer sintetik?',opts:['A) PVC','B) Celuloza','C) Niseshteja','D) Glikogjeni'],ans:0},
+];
+
+// Split into 10 groups of 10
+const quizGroups = [];
+for (let i = 0; i < 10; i++) {
+  quizGroups.push(allQuestions.slice(i * 10, (i + 1) * 10));
+}
+
+let currentGroupIndex = 0;
+let currentQuestions = [];
+let current = 0, score = 0, answered = false;
+
+function getNextGroup() {
+  const group = quizGroups[currentGroupIndex];
+  currentGroupIndex = (currentGroupIndex + 1) % 10;
+  return group;
+}
+
+function getNota(s) {
+  const pct = s / 10;
+  if (pct === 1) return 'Nota: 10 ⭐';
+  if (pct >= 0.9) return 'Nota: 10';
+  if (pct >= 0.8) return 'Nota: 9';
+  if (pct >= 0.7) return 'Nota: 8';
+  if (pct >= 0.6) return 'Nota: 7';
+  if (pct >= 0.5) return 'Nota: 6';
+  if (pct >= 0.4) return 'Nota: 5';
+  return 'Nota: 4';
+}
+
+function startQuiz() {
+  currentQuestions = getNextGroup();
+  current = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('quizSetBadge').textContent = `Grup ${currentGroupIndex} / 10`;
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuestions[current];
+  document.getElementById('qNum').textContent = `Pyetja ${current+1} / 10`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qScore').textContent = `Pikë: ${score}`;
+  document.getElementById('progressFill').style.width = `${(current/10)*100}%`;
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('nextBtn').style.display = 'none';
+  answered = false;
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = currentQuestions[current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+  const fb = document.getElementById('qFeedback');
+  if (idx === q.ans) {
+    score++;
+    opts[idx].classList.add('correct');
+    fb.textContent = '✓ Saktë!';
+    fb.className = 'quiz-feedback correct-fb show';
+  } else {
+    opts[idx].classList.add('wrong');
+    fb.textContent = '✗ Jo saktë. Përgjigja e saktë është opsioni ' + ['A','B','C','D'][q.ans] + '.';
+    fb.className = 'quiz-feedback wrong-fb show';
+  }
+  document.getElementById('qScore').textContent = `Pikë: ${score}`;
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  if (current === 9) document.getElementById('nextBtn').textContent = 'Shiko Rezultatin →';
+  else document.getElementById('nextBtn').textContent = 'Pyetja Tjetër →';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= 10) showResult();
+  else renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('finalScore').textContent = `${score}/10`;
+  document.getElementById('finalNota').textContent = getNota(score);
+  document.getElementById('progressFill').style.width = '100%';
+  const pct = score / 10;
+  let msg = '';
+  if (pct === 1) msg = 'Perfekte! Çdo përgjigje e saktë — je kimist ekspert!';
+  else if (pct >= 0.8) msg = `Shumë mirë! ${score}/10 — Njohuri solide mbi kimia organike.`;
+  else if (pct >= 0.5) msg = `Mirë! ${score}/10 — Bazat janë të qëndrueshme, pak studim i shtuar do të ndihmonte.`;
+  else msg = `${score}/10 — Mos u dekurajoni! Rishfletoni broshurën dhe riprovoni!`;
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+
+// Initialize quiz
+startQuiz();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
